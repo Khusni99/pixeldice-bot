@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelDice Bot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    
+    <!-- SYSTEM FIX: Polyfill for process.env -->
+    <script>
+      window.process = {
+        env: {
+          NODE_ENV: 'production'
+        }
+      };
+    </script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              pixel: ['"VT323"', 'monospace'],
+            },
+            colors: {
+              retro: {
+                bg: '#2b213a',
+                card: '#120b19',
+                primary: '#ff0055',
+                secondary: '#00e5ff',
+                accent: '#ffcc00',
+                text: '#e0e0e0',
+                success: '#33ff00',
+                danger: '#ff2200',
+              }
+            },
+            boxShadow: {
+              pixel: '4px 4px 0px 0px rgba(0,0,0,0.5)',
+              'pixel-sm': '2px 2px 0px 0px rgba(0,0,0,0.5)',
+              'pixel-hover': '2px 2px 0px 0px rgba(0,0,0,0.5) inset',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'VT323', monospace;
+        background-color: #2b213a;
+        color: #e0e0e0;
+        font-size: 18px;
+        margin: 0;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #120b19; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #00e5ff; 
+        border: 2px solid #120b19;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff0055; 
+      }
+    </style>
+    
+    <!-- SYSTEM FIX: UPGRADED IMPORTS (Latest Stable) -->
+    <!-- Removed conflicting React 19 entry that caused white screen -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "prop-types": "https://esm.sh/prop-types@15.8.1",
+    "recharts": "https://esm.sh/recharts@2.13.0?external=react,react-dom,prop-types",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
